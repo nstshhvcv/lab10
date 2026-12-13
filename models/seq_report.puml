@@ -1,0 +1,20 @@
+@startuml seq_report
+title Sequence: Отчёт по нагрузке
+
+actor "Сотрудник деканата" as S
+participant "dean: DeanOfficeStaff" as dean
+participant "d: Department" as d
+participant "t: Teacher" as t
+participant "r: Report" as r
+
+S -> dean : generateWorkloadReport(d)
+dean -> r : new Report(title)
+dean -> d : getTeachers()
+loop для каждого преподавателя
+  dean -> t : getTotalHours()
+  dean -> r : addLine(line)
+end
+opt по запросу
+  S -> r : exportToText()
+end
+@enduml

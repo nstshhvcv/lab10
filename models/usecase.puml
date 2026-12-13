@@ -1,0 +1,45 @@
+@startuml usecase
+left to right direction
+title Университетская информационная система: диаграмма прецедентов
+
+actor "Преподаватель" as T
+actor "Заведующий кафедрой" as H
+actor "Сотрудник деканата" as D
+actor "Учебный отдел" as A
+
+rectangle "Университетская информационная система" {
+  usecase "Авторизоваться" as UC_Auth
+  usecase "Просмотреть нагрузку" as UC_View
+  usecase "Выставить оценки" as UC_Grades
+  usecase "Сформировать ведомость" as UC_Gradebook
+  usecase "Зарегистрировать публикацию" as UC_Pub
+  usecase "Распределить нагрузку" as UC_Assign
+  usecase "Утвердить ведомость" as UC_Approve
+  usecase "Сформировать отчёт по нагрузке" as UC_RepLoad
+  usecase "Сформировать отчёт по публикациям" as UC_RepPub
+  usecase "Экспортировать отчёт в файл" as UC_Export
+  usecase "Передать данные о студентах" as UC_Students
+}
+
+T --> UC_View
+T --> UC_Grades
+T --> UC_Gradebook
+T --> UC_Pub
+H --|> T
+H --> UC_Assign
+H --> UC_Approve
+D --> UC_RepLoad
+D --> UC_RepPub
+A --> UC_Students
+
+UC_View ..> UC_Auth : <<include>>
+UC_Grades ..> UC_Auth : <<include>>
+UC_Gradebook ..> UC_Auth : <<include>>
+UC_Pub ..> UC_Auth : <<include>>
+UC_Assign ..> UC_Auth : <<include>>
+UC_Approve ..> UC_Auth : <<include>>
+UC_RepLoad ..> UC_Auth : <<include>>
+UC_RepPub ..> UC_Auth : <<include>>
+UC_Export ..> UC_RepLoad : <<extend>>
+UC_Export ..> UC_RepPub : <<extend>>
+@enduml

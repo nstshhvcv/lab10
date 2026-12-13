@@ -1,0 +1,96 @@
+@startuml class
+title Университетская информационная система: диаграмма классов
+
+class Teacher {
+  - name: String
+  - publications: List<String>
+  - gradebooks: List<Gradebook>
+  + getName(): String
+  + addWorkload(w: Workload)
+  + getWorkloads(): List<Workload>
+  + getTotalHours(): int
+  + registerPublication(title: String)
+  + getPublications(): List<String>
+  + enterGrade(gb: Gradebook, s: Student, value: int)
+  + submitGradebook(gb: Gradebook)
+}
+
+class DepartmentHead {
+  + assignWorkload(t: Teacher, discipline: String, hours: int)
+  + approveGradebook(gb: Gradebook)
+}
+
+class DeanOfficeStaff {
+  - name: String
+  + getName(): String
+  + generateWorkloadReport(d: Department): Report
+  + generatePublicationsReport(d: Department): Report
+}
+
+class AuthService {
+  + {static} login(login: String, password: String): Teacher
+}
+
+class AcademicOfficeGateway {
+  + {static} receiveStudents(): List<Student>
+}
+
+class Department {
+  - name: String
+  + getName(): String
+  + getTeachers(): List<Teacher>
+  + addTeacher(t: Teacher)
+}
+
+class Gradebook {
+  - course: String
+  - state: State
+  + getCourse(): String
+  + addGrade(g: Grade)
+  + submit()
+  + approve()
+  + getState(): State
+  + getGrades(): List<Grade>
+}
+
+enum State {
+  DRAFT
+  SUBMITTED
+  APPROVED
+}
+
+class Grade {
+  - student: Student
+  - value: int
+  + getStudent(): Student
+  + getValue(): int
+}
+
+class Workload {
+  - discipline: String
+  - hours: int
+  + getDiscipline(): String
+  + getHours(): int
+}
+
+class Report {
+  - title: String
+  + addLine(line: String)
+  + exportToText(): String
+}
+
+class Student {
+  - name: String
+  + getName(): String
+}
+
+Teacher <|-- DepartmentHead
+Teacher "1" -- "*" Workload
+Teacher "1" -- "*" Gradebook
+Gradebook "1" *-- "*" Grade
+Grade "*" --> "1" Student
+Department "1" o-- "*" Teacher
+DeanOfficeStaff ..> Department
+DeanOfficeStaff ..> Report
+Gradebook --> State
+@enduml

@@ -1,0 +1,8 @@
+@startuml state_gradebook
+title State: Ведомость
+
+[*] --> DRAFT
+DRAFT --> SUBMITTED : submit()
+SUBMITTED --> APPROVED : approve()
+APPROVED --> [*]
+@enduml

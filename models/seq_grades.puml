@@ -1,0 +1,14 @@
+@startuml seq_grades
+title Sequence: Выставить оценки (и сформировать ведомость)
+
+actor "Преподаватель" as P
+participant "t: Teacher" as t
+participant "gb: Gradebook" as gb
+participant "g: Grade" as g
+
+P -> t : enterGrade(gb, student, value)
+t -> g : new Grade(student, value)
+t -> gb : addGrade(g)
+P -> t : submitGradebook(gb)
+t -> gb : submit()
+@enduml

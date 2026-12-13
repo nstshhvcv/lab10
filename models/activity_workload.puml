@@ -1,0 +1,13 @@
+@startuml activity_workload
+title Activity: Распределить нагрузку
+
+start
+:Выбрать преподавателя и дисциплину;
+:Получить нагрузку getTotalHours();
+if (Норма превышена?) then (да)
+  :Показать ошибку;
+else (нет)
+  :Создать Workload и добавить преподавателю;
+endif
+stop
+@enduml

@@ -1,0 +1,17 @@
+@startuml seq_workload
+title Sequence: Распределить нагрузку
+
+actor "Заведующий кафедрой" as Z
+participant "head: DepartmentHead" as head
+participant "teacher: Teacher" as teacher
+participant "w: Workload" as w
+
+Z -> head : assignWorkload(teacher, discipline, hours)
+head -> teacher : getTotalHours()
+alt total + hours > MAX
+  head --> Z : IllegalArgumentException
+else иначе
+  head -> w : new Workload(discipline, hours)
+  head -> teacher : addWorkload(w)
+end
+@enduml
