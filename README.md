@@ -2,7 +2,7 @@
 
 UML-моделирование в PlantUML и реализация на Java.
 
-Автор: Настя [фамилия], группа [номер]
+Автор: Анастасия Шеховцова, группа 7
 Устройство: MacBook Air
 
 ## Описание системы
@@ -11,16 +11,10 @@ UML-моделирование в PlantUML и реализация на Java.
 
 ## Состав репозитория
 
-- `models/*.puml` — модели в PlantUML: прецедентов, классов, три последовательности, деятельность, состояния
-- `models/*.png` — экспорт диаграмм (появится после рендеринга, см. ниже)
+- `models/*.puml` — исходники моделей в PlantUML
+- `models/*.png` — диаграммы: прецедентов, классов, три последовательности, деятельность, состояния
 - `src/uis/` — исходный код на Java
 - `screenshots/run.png` — скриншот выполнения программы
-
-## Инструменты
-
-- Модели: PlantUML
-- Код: Java 17+
-- Код и README подготовлены с помощью ИИ-ассистента Claude
 
 ## Акторы и прецеденты
 
@@ -33,6 +27,29 @@ UML-моделирование в PlantUML и реализация на Java.
 
 Общий прецедент «Авторизоваться» подключается через include. «Экспортировать отчёт в файл» расширяет оба прецедента формирования отчётов через extend.
 
+## Диаграммы
+
+### Диаграмма прецедентов
+![Диаграмма прецедентов](models/usecase.png)
+
+### Диаграмма классов
+![Диаграмма классов](models/class.png)
+
+### Sequence: Выставить оценки
+![Выставить оценки](models/seq_grades.png)
+
+### Sequence: Распределить нагрузку
+![Распределить нагрузку](models/seq_workload.png)
+
+### Sequence: Отчёт по нагрузке
+![Отчёт по нагрузке](models/seq_report.png)
+
+### Activity: Распределить нагрузку
+![Деятельность](models/activity_workload.png)
+
+### State: Ведомость
+![Состояния ведомости](models/state_gradebook.png)
+
 ## Согласованность диаграмм
 
 | Прецедент | Поведенческая диаграмма | Классы и методы |
@@ -41,21 +58,13 @@ UML-моделирование в PlantUML и реализация на Java.
 | Сформировать ведомость | Sequence «Выставить оценки», State «Ведомость» | Teacher.submitGradebook → Gradebook.submit |
 | Утвердить ведомость | State «Ведомость» | DepartmentHead.approveGradebook → Gradebook.approve |
 | Распределить нагрузку | Sequence и Activity «Распределить нагрузку» | DepartmentHead.assignWorkload → Teacher.getTotalHours, new Workload, Teacher.addWorkload |
+| Просмотреть нагрузку | — | Teacher.getWorkloads |
+| Зарегистрировать публикацию | — | Teacher.registerPublication, Teacher.getPublications |
 | Сформировать отчёт по нагрузке | Sequence «Отчёт по нагрузке» | DeanOfficeStaff.generateWorkloadReport → Department.getTeachers, Teacher.getTotalHours, Report.addLine |
-| Экспортировать отчёт в файл | Sequence «Отчёт по нагрузке» (фрагмент opt) | Report.exportToText |
+| Сформировать отчёт по публикациям | — | DeanOfficeStaff.generatePublicationsReport |
+| Экспортировать отчёт в файл | Sequence «Отчёт по нагрузке» (фрагмент opt) | Report.exportToText, запись в файл в Main |
 | Авторизоваться | реализовано в коде | AuthService.login |
 | Передать данные о студентах | реализовано в коде | AcademicOfficeGateway.receiveStudents |
-
-## Как получить картинки из моделей
-
-С установленным PlantUML (например, `brew install plantuml`) из папки проекта:
-
-```
-cd models
-plantuml -tpng *.puml
-```
-
-Либо вставьте содержимое `.puml` на сайте plantuml.com и скачайте PNG.
 
 ## Исходный код
 
@@ -66,6 +75,8 @@ javac -encoding UTF-8 -d out src/uis/*.java
 java -Dstdout.encoding=UTF-8 -cp out uis.Main
 ```
 
+Программа сохраняет отчёты в файлы `report.txt` и `publications-report.txt`.
+
 ## Скриншот выполнения
 
-См. `screenshots/run.png`.
+![Запуск программы](screenshots/run.png)
